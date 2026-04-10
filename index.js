@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { registerRootComponent } from 'expo';
 import { Provider } from 'react-redux';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -53,19 +54,27 @@ function RootNavigator() {
           tabBarLabelStyle: {
             fontSize: 12,
             fontWeight: '600',
-            marginBottom: 4,
+            marginBottom: 2,
           },
           tabBarItemStyle: {
-            paddingTop: 6,
-            paddingBottom: 6,
+            paddingTop: 8,
+            paddingBottom: 8,
           },
           tabBarActiveTintColor: '#4CAF50',
-          tabBarInactiveTintColor: '#999',
+          tabBarInactiveTintColor: '#666',
           tabBarStyle: {
+            height: 70,
             borderTopWidth: 1,
             borderTopColor: '#e0e0e0',
-            paddingHorizontal: 4,
+            paddingHorizontal: 8,
+            paddingTop: 8,
+            paddingBottom: 8,
             backgroundColor: '#fff',
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: -2 },
+            shadowOpacity: 0.1,
+            shadowRadius: 4,
+            elevation: 8,
           },
           headerShown: false,
         })}
@@ -75,8 +84,11 @@ function RootNavigator() {
           component={ProductListScreen}
           options={{
             tabBarLabel: 'Inventory',
-            tabBarIcon: ({ color }) => (
-              <Text style={{ fontSize: 20, color }}>📦</Text>
+            tabBarIcon: ({ color, focused }) => (
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 24, color, marginBottom: 2 }}>📦</Text>
+                {focused && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: '#4CAF50', marginTop: 2 }} />}
+              </View>
             ),
           }}
         />
@@ -86,8 +98,11 @@ function RootNavigator() {
           component={AddProductScreen}
           options={{
             tabBarLabel: 'Add Product',
-            tabBarIcon: ({ color }) => (
-              <Text style={{ fontSize: 20, color }}>➕</Text>
+            tabBarIcon: ({ color, focused }) => (
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 24, color, marginBottom: 2 }}>➕</Text>
+                {focused && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: '#4CAF50', marginTop: 2 }} />}
+              </View>
             ),
           }}
         />
@@ -97,8 +112,11 @@ function RootNavigator() {
           component={ScannerScreen}
           options={{
             tabBarLabel: 'Scan',
-            tabBarIcon: ({ color }) => (
-              <Text style={{ fontSize: 20, color }}>📱</Text>
+            tabBarIcon: ({ color, focused }) => (
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 24, color, marginBottom: 2 }}>📱</Text>
+                {focused && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: '#4CAF50', marginTop: 2 }} />}
+              </View>
             ),
           }}
         />
@@ -108,8 +126,11 @@ function RootNavigator() {
           component={CartScreen}
           options={{
             tabBarLabel: `Cart ${cartItemCount > 0 ? `(${cartItemCount})` : ''}`,
-            tabBarIcon: ({ color }) => (
-              <Text style={{ fontSize: 20, color }}>🛒</Text>
+            tabBarIcon: ({ color, focused }) => (
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 24, color, marginBottom: 2 }}>🛒</Text>
+                {focused && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: '#4CAF50', marginTop: 2 }} />}
+              </View>
             ),
           }}
         />
@@ -118,10 +139,12 @@ function RootNavigator() {
   );
 }
 
-export default function App() {
+function App() {
   return (
     <Provider store={store}>
       <RootNavigator />
     </Provider>
   );
 }
+
+export default registerRootComponent(App);

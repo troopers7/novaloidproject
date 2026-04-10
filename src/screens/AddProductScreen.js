@@ -11,6 +11,8 @@ import { addProduct, setProducts } from '../redux/productsSlice';
 import ProductForm from '../components/ProductForm';
 import storageService from '../services/storageService';
 
+const generateId = () => `prod-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
 export const AddProductScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const products = useSelector(state => state.products.items);
@@ -24,7 +26,7 @@ export const AddProductScreen = ({ navigation }) => {
 
       // Get updated products and save to storage
       const updatedProducts = [...products, {
-        id: require('uuid').v4(),
+        id: generateId(),
         ...newProduct,
       }];
 

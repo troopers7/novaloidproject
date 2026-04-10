@@ -1,11 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { v4 as uuidv4 } from 'uuid';
 
 const initialState = {
   items: [],
   loading: false,
   error: null,
 };
+
+const generateId = () => `prod-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
 const productsSlice = createSlice({
   name: 'products',
@@ -16,9 +17,9 @@ const productsSlice = createSlice({
     },
     addProduct: (state, action) => {
       const product = {
-        id: uuidv4(),
+        id: generateId(),
         ...action.payload,
-        barcode: action.payload.barcode || `BC-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        barcode: action.payload.barcode || `BC-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
         createdAt: new Date().toISOString(),
       };
       state.items.push(product);

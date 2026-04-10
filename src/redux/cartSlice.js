@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { v4 as uuidv4 } from 'uuid';
 
 const initialState = {
   items: [],
@@ -7,6 +6,8 @@ const initialState = {
   itemCount: 0,
   transactionHistory: [],
 };
+
+const generateId = () => `txn-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
 const cartSlice = createSlice({
   name: 'cart',
@@ -51,7 +52,7 @@ const cartSlice = createSlice({
     },
     checkout: (state) => {
       const transaction = {
-        id: uuidv4(),
+        id: generateId(),
         items: state.items,
         total: state.total,
         itemCount: state.itemCount,

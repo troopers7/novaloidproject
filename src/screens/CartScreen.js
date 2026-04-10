@@ -14,6 +14,8 @@ import CartItem from '../components/CartItem';
 import storageService from '../services/storageService';
 import { validationUtils } from '../utils/validationUtils';
 
+const generateId = () => `txn-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
 export const CartScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const cart = useSelector(state => state.cart);
@@ -59,7 +61,7 @@ export const CartScreen = ({ navigation }) => {
 
             // Create transaction
             const transaction = {
-              id: require('uuid').v4(),
+              id: generateId(),
               items: cart.items,
               total: cart.total,
               itemCount: cart.itemCount,
